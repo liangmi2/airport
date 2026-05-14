@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>台灣機場氣象能見度</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#2f80c0" />
+</head>
+<body>
+  <main class="page-wrap">
+    <header class="page-header">
+      <div class="hero-bg"></div>
+      <h1>台灣機場氣象能見度 <span class="plane">✈️</span></h1>
+      <p>即時機場天氣、風向風速與能見度資訊</p>
+      <div id="last-update" class="last-update">⏱️ 正在讀取最新資料...</div>
+    </header>
+
+    <div id="loading" class="loading-text">正在讀取機場氣象資料...</div>
+    <section id="weather-cards" class="weather-grid"></section>
+
+    <footer class="page-footer">
+      <div class="footer-note">
+        ℹ️ <strong>資料說明：</strong>主要使用 AOAWS 台灣航空氣象服務網資料；若部分機場暫無最新報文，系統會保留前次資料或顯示暫無資料。頁面每 5 分鐘重新讀取一次資料。
+      </div>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(err => {
+          console.log("Service Worker 註冊失敗：", err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
